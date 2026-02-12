@@ -1,396 +1,75 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="en" >
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EMEA ePIB Dashboard</title>
-    <meta name="description" content="Acer EMEA ePIB HR Dashboard">
+  <meta charset="UTF-8">
+  <title>CodePen - I love you </title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+<link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/styles/atom-one-dark.min.css'><link rel="stylesheet" href="./style.css">
 
-    <!-- External Libraries -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
-
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
-        rel="stylesheet">
-
-    <!-- Tailwind Configuration -->
-    <script src="js/tailwind.config.js"></script>
-
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="css/styles.css">
 </head>
-
-<body class="bg-gray-50 min-h-screen">
-    <div class="flex min-h-screen">
-        <!-- Sidebar Backdrop (Mobile) -->
-        <div id="sidebar-backdrop" class="fixed inset-0 bg-black/50 z-40 lg:hidden hidden"></div>
-
-        <!-- Sidebar -->
-        <aside id="sidebar"
-            class="fixed lg:static inset-y-0 left-0 z-50 w-64 bg-white border-r border-gray-200 transform -translate-x-full lg:translate-x-0 transition-transform duration-300 flex flex-col">
-            <!-- Logo -->
-            <div class="flex items-center gap-3 px-6 py-5 border-b border-gray-200">
-                <svg class="w-8 h-8" viewBox="0 0 50 50" fill="none">
-                    <path
-                        d="M25 5L5 15V35L25 45L45 35V15L25 5Z M25 8.66L41.34 16.67V33.33L25 41.34L8.66 33.33V16.67L25 8.66Z"
-                        fill="#86BC25" />
-                    <text x="25" y="32" font-size="20" font-weight="bold" fill="#86BC25" text-anchor="middle"
-                        font-family="Arial">acer</text>
-                </svg>
-                <div>
-                    <div class="text-sm font-bold text-gray-800">EMEA ePIB</div>
-                </div>
+<body>
+<!-- partial:index.partial.html -->
+<div class="content">
+  <div id="background"></div>
+  <div class="card-wrapper">
+    <div class="card card-main">
+      <div class="side side-a">
+        <div class="back">
+          <div class="heart">
+            <div class="heart-half">
+              <div class="circle"></div>
+              <div class="rect"></div>
             </div>
-
-            <!-- Navigation -->
-            <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto custom-scrollbar">
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
-                    </svg>
-                    <span class="text-sm">Overview</span>
-                    <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </a>
-
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg bg-acer-green text-white font-medium">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                    </svg>
-                    <span class="text-sm">Dashboard</span>
-                </a>
-
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <span class="text-sm">Setup / Configuration</span>
-                    <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
-                    </svg>
-                </a>
-
-                <div class="pl-8 space-y-1">
-                    <a href="#"
-                        class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                        </svg>
-                        <span>Job Master</span>
-                    </a>
-                    <a href="#"
-                        class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                        </svg>
-                        <span>KPI Management</span>
-                    </a>
-                    <a href="#"
-                        class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-                        </svg>
-                        <span>Job-KPI Mapping</span>
-                    </a>
-                    <a href="#"
-                        class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
-                        </svg>
-                        <span>Reporting Hierarchy</span>
-                    </a>
-                    <a href="#"
-                        class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors text-sm">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span>KPI Change</span>
-                    </a>
-                </div>
-
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M13 10V3L4 14h7v7l9-11h-7z" />
-                    </svg>
-                    <span class="text-sm">Operations</span>
-                    <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                </a>
-
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                    <span class="text-sm">Analytics / Reports</span>
-                    <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                </a>
-
-                <a href="#"
-                    class="nav-link flex items-center gap-3 px-4 py-2.5 rounded-lg text-gray-600 hover:bg-gray-100 transition-colors">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                    <span class="text-sm">Settings</span>
-                    <svg class="w-4 h-4 ml-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
-                    </svg>
-                </a>
-            </nav>
-
-            <!-- User Profile -->
-            <div class="p-4 border-t border-gray-200">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-acer-green text-white flex items-center justify-center font-bold">
-                        N
-                    </div>
-                    <div class="flex-1 min-w-0">
-                        <p class="text-sm font-medium text-gray-800 truncate">John Doe</p>
-                        <p class="text-xs text-gray-500 truncate">HR Manager</p>
-                    </div>
-                </div>
-            </div>
-        </aside>
-
-        <!-- Main Content -->
-        <div class="flex-1 flex flex-col min-w-0">
-            <!-- Header -->
-            <header class="sticky top-0 z-30 bg-white border-b border-gray-200">
-                <div class="flex items-center justify-between px-6 py-4">
-                    <div class="flex items-center gap-4">
-                        <!-- Mobile Menu Toggle -->
-                        <button id="sidebar-toggle"
-                            class="lg:hidden p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M4 6h16M4 12h16M4 18h16" />
-                            </svg>
-                        </button>
-
-                        <div>
-                            <h1 class="text-2xl font-bold text-gray-800">EMEA ePIB Dashboard</h1>
-                            <p class="text-sm text-gray-500">Welcome back! You are viewing the HR workspace.</p>
-                        </div>
-                    </div>
-
-                    <div class="flex items-center gap-3">
-                        <!-- Search -->
-                        <div class="relative hidden md:block">
-                            <input type="text" placeholder="Search..."
-                                class="w-64 pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-acer-green focus:border-transparent">
-                            <svg class="absolute left-3 top-2.5 w-5 h-5 text-gray-400" fill="none"
-                                stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                            </svg>
-                        </div>
-
-                        <!-- Theme Toggle -->
-                        <button id="theme-toggle"
-                            class="p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-                            </svg>
-                        </button>
-
-                        <!-- Notifications -->
-                        <button class="relative p-2 rounded-lg hover:bg-gray-100 transition-colors">
-                            <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                    d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                            </svg>
-                            <span
-                                class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-                        </button>
-                    </div>
-                </div>
-            </header>
-
-            <!-- Main Dashboard Content -->
-            <main class="flex-1 p-6 overflow-y-auto">
-                <div class="max-w-[1600px] mx-auto">
-                    <!-- Workspace and Period Filters -->
-                    <div class="flex flex-wrap items-center gap-4 mb-6">
-                        <div class="flex items-center gap-2">
-                            <span class="text-sm font-medium text-gray-700">WORKSPACE VIEW:</span>
-                            <button
-                                class="flex items-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors">
-                                <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor"
-                                    viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1h-4a1 1 0 01-1-1v-4z" />
-                                </svg>
-                                <span class="text-sm font-medium">HR Global</span>
-                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                        d="M19 9l-7 7-7-7" />
-                                </svg>
-                            </button>
-                        </div>
-
-                        <div class="flex items-center gap-2">
-                            <span class="text-sm font-medium text-gray-700">PERIOD:</span>
-                            <div class="flex gap-2">
-                                <button
-                                    class="px-4 py-2 text-sm font-medium bg-acer-green text-white rounded-lg">Q1</button>
-                                <button
-                                    class="px-4 py-2 text-sm font-medium bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200">Q2</button>
-                                <button
-                                    class="px-4 py-2 text-sm font-medium bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200">Q3</button>
-                                <button
-                                    class="px-4 py-2 text-sm font-medium bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200">Q4</button>
-                                <button
-                                    class="px-4 py-2 text-sm font-medium bg-gray-100 text-gray-600 rounded-lg hover:bg-gray-200">All</button>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Metric Cards -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
-                        <!-- Total Incentive Card -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
-                            <div class="flex items-start justify-between mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600 mb-1">Total Incentive</p>
-                                    <h3 class="text-3xl font-bold text-gray-800">$24,600</h3>
-                                    <p class="text-xs text-gray-500 mt-1">OF $25,000 POSSIBLE</p>
-                                </div>
-                                <div class="p-3 bg-green-50 rounded-full">
-                                    <svg class="w-6 h-6 text-acer-green" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Avg Achievement Card -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
-                            <div class="flex items-start justify-between mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600 mb-1">Avg Achievement</p>
-                                    <h3 class="text-3xl font-bold text-gray-800">102.3%</h3>
-                                    <p class="text-xs text-gray-500 mt-1">ACROSS ALL QUARTERS</p>
-                                </div>
-                                <div class="p-3 bg-purple-50 rounded-full">
-                                    <svg class="w-6 h-6 text-purple-500" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Performance Level Card -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
-                            <div class="flex items-start justify-between mb-4">
-                                <div>
-                                    <p class="text-sm text-gray-600 mb-1">Performance Level</p>
-                                    <h3 class="text-3xl font-bold text-gray-800">Excellent</h3>
-                                    <p class="text-xs text-gray-500 mt-1">BASED ON QUARTERLY ACHIEVEMENT</p>
-                                </div>
-                                <div class="p-3 bg-yellow-50 rounded-full">
-                                    <svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor"
-                                        viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                                    </svg>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Employee Completion Card -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200 hover:shadow-lg transition-shadow">
-                            <div class="flex items-start justify-between mb-2">
-                                <div class="flex-1">
-                                    <div class="flex items-center gap-2 mb-2">
-                                        <svg class="w-5 h-5 text-acer-green" fill="none" stroke="currentColor"
-                                            viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-                                                d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                        </svg>
-                                        <p class="text-sm font-semibold text-gray-800">Employee Completion</p>
-                                    </div>
-                                    <p class="text-xs text-gray-500 mb-3">TOTAL: 50 EMPLOYEES</p>
-                                </div>
-                            </div>
-                            <div id="completionChart" class="h-32"></div>
-                        </div>
-                    </div>
-
-                    <!-- Charts Row -->
-                    <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
-                        <!-- Quarterly Target vs Actual Chart -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200">
-                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Quarterly Target vs Actual</h3>
-                            <div id="barChart" class="chart-container"></div>
-                        </div>
-
-                        <!-- Incentive Distribution Chart -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200">
-                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Incentive Distribution</h3>
-                            <div id="pieChart" class="chart-container"></div>
-                        </div>
-
-                        <!-- Target Set Card -->
-                        <div class="bg-white rounded-xl p-6 border border-gray-200">
-                            <h3 class="text-lg font-semibold text-gray-800 mb-4">Job Profile Status</h3>
-                            <div class="space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <span class="text-sm text-gray-600">Job Profile Assigned</span>
-                                    <span class="text-sm font-semibold text-gray-800">42 (84.0%)</span>
-                                </div>
-                                <div class="flex items-center justify-between">
-                                    <span class="text-sm text-gray-600">Job Profile Not Assigned</span>
-                                    <span class="text-sm font-semibold text-gray-800">8 (16.0%)</span>
-                                </div>
-                                <div class="pt-4 border-t border-gray-200">
-                                    <p class="text-xs text-gray-500 mb-3">TARGET SET</p>
-                                    <div id="targetChart" class="h-32"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </main>
+            <pre class="ijustcode"><code class="language-javascript">&nbsp;&nbsp;console.log(
+&nbsp;&nbsp;&nbsp;&nbsp;'I Love You'
+&nbsp;&nbsp;);</code></pre>
+          </div>
         </div>
+        <div class="front">
+          <div class="heart">
+            <div class="heart-half">
+              <div class="circle"></div>
+              <div class="rect"></div>
+            </div>
+            <pre class="ijustcode"><code class="language-javascript">&nbsp;&nbsp;console.log(
+&nbsp;&nbsp;&nbsp;&nbsp;'I Love You'
+&nbsp;&nbsp;);</code></pre>
+          </div>
+        </div>
+      </div>
+      <div class="side side-b">
+        <div class="back">
+          <div class="heart">
+            <div class="heart-half">
+              <div class="circle"></div>
+              <div class="rect"></div>
+            </div>
+            <pre class="ijustcode"><code class="language-javascript">&nbsp;&nbsp;console.log(
+&nbsp;&nbsp;&nbsp;&nbsp;'I Love You'
+&nbsp;&nbsp;);</code></pre>
+            <div class="title">Click me</div>
+          </div>
+        </div>
+        <div class="front">
+          <div class="heart">
+            <div class="heart-half">
+              <div class="circle"></div>
+              <div class="rect"></div>
+            </div>
+            <pre class="ijustcode"><code class="language-javascript">&nbsp;&nbsp;console.log(
+&nbsp;&nbsp;&nbsp;&nbsp;'I Love You '
+&nbsp;&nbsp;);</code></pre>
+            <div class="title">Click me</div>
+          </div>
+        </div>
+      </div>
     </div>
+  </div>
+  <audio controls="controls" src="https://toptrack-assets.s3.eu-central-1.amazonaws.com/i-just-called-comp.mp3">Your browser does not support the <audio> element</audio>
+</div>
+<!-- partial -->
+  <script src='https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.4.0/highlight.min.js'></script>
+<script src='https://cdnjs.cloudflare.com/ajax/libs/granim/2.0.0/granim.min.js'></script><script  src="./script.js"></script>
 
-    <!-- Application Scripts -->
-    <script src="js/charts.js"></script>
-    <script src="js/app.js"></script>
 </body>
-
 </html>
